@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>授業用テキスト</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1f2937;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --bg: #f5f7fb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 32px 16px;
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                   "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    }
+    main {
+      width: min(100%, 620px);
+      background: #fff;
+      border: 1px solid #e5eaf2;
+      border-radius: 20px;
+      padding: clamp(22px, 5vw, 36px);
+      box-shadow: 0 12px 36px rgba(15, 23, 42, .06);
+    }
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+    }
+    h1 { margin: 0; font-size: clamp(23px, 5vw, 30px); }
+    .hint { margin: 10px 0 22px; color: var(--muted); font-size: 14px; }
+    .text-panel {
+      padding: 20px;
+      border: 1px solid #e5eaf2;
+      border-radius: 14px;
+      background: #f8fafc;
+      font-size: 17px;
+      line-height: 1.9;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      user-select: text;
+    }
+    button {
+      width: 100%;
+      margin-top: 18px;
+      padding: 15px 18px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--accent);
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .15s, transform .15s;
+    }
+    button:hover { background: #1d4ed8; }
+    button:active { transform: scale(.99); }
+    button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
+    #status {
+      min-height: 1.5em;
+      margin: 12px 0 0;
+      text-align: center;
+      color: #15803d;
+      font-size: 14px;
+    }
+    footer { margin-top: 24px; color: #94a3b8; font-size: 12px; text-align: center; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">CLASSROOM TEXT</p>
+    <h1>授業用テキスト</h1>
+    <p class="hint">下のボタンを押すと、文章全体をコピーできます。</p>
+
+    <div class="text-panel" id="copyText">ここに掲載したい文章を入力してください。</div>
+
+    <button type="button" id="copyButton">文章をコピー</button>
+    <p id="status" role="status" aria-live="polite"></p>
+    <footer>必要な文章をコピーして、ノートや課題に貼り付けてください。</footer>
+  </main>
+
+  <script>
+    const copyButton = document.getElementById("copyButton");
+    const textElement = document.getElementById("copyText");
+    const status = document.getElementById("status");
+
+    copyButton.addEventListener("click", async () => {
+      const text = textElement.innerText;
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = "コピーしました！";
+      } catch (error) {
+        const range = document.createRange();
+        range.selectNodeContents(textElement);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = "文章を選択しました。コピーしてください。";
+      }
+    });
+  </script>
+</body>
+</html>
